@@ -1,9 +1,9 @@
 **Scaling test has been conducted**
-_Date_: 28.01.2020
-_CPUs_: 8, 16, 32
-_Model setups_: Default, mOSaic, with standard output/additional output of non-transported tracers
-_Tracers tot_: 110
-_Model integration_: 10 days
+* _Date_: 28.01.2020
+* _CPUs_: 8, 16, 32
+* _Model setups_: Default, mOSaic, with standard output/additional output of non-transported tracers
+* _Tracers tot_: 110
+* _Model integration_: 10 days
 
 No. CPUs | Average | Std
 -- | -- | --
