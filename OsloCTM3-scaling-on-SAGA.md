@@ -13,5 +13,5 @@ No. CPUs | Average | Std
 
 ![image](https://user-images.githubusercontent.com/43779007/75549630-67863480-5a30-11ea-8e61-8f47eb57dbfc.png)
 
-## Average runtime for a one full year integration
+## Average runtime for one full year integration
 16 CPUs - 1 d (15 +/- 2) h
