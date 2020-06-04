@@ -51,11 +51,16 @@ The scaling in this example is hardcoded to make sure its scaled by the year 185
 
     `CH4FIELD(:,:) = CH4FIELD(:,:) * SCALE`
 
-* In the subroutine _set_ch4_stt_, the whole field (x, y and z) is scaled by the same value. Again, this is hardcoded in this example, and the field is scaled by scale = 808.25_r8/1776.92_r8, which are the 1850 and 2003 concentrations of methane, respectively. The scaling is the done by: 
+* In the subroutine _set_ch4_stt_, the whole field (x, y and z) is scaled by the same value. Again, this is hardcoded in this example, and the field is scaled by scale = 808.25_r8/1776.92_r8, which are the 1850 and 2003 concentrations of methane, respectively. Set the reference scale in meansfc to the 2003 value to activate the scaling: 
 
-`!if (meansfc .gt. 0._r8) then`
+`!real(r8), parameter :: meansfc = 0._r8 ! Skip scaling
+real(r8), parameter :: meansfc = 1776.92_r8 ! 2003 value`
+    
+Then change hymnmean into the 1850 value:
 
-    `STT(:,:,:,trsp_idx(46)) = STT(:,:,:,trsp_idx(46))*scale`
+`if (meansfc .gt. 0._r8) then`
+
+    `STT(:,:,:,trsp_idx(46)) = STT(:,:,:,trsp_idx(46))*808.25_r8/meansfc`
 
     `write(6,'(a,2es16.4)') '* Scaling 3D CH4 (ppbv) from/to:', &`
 
